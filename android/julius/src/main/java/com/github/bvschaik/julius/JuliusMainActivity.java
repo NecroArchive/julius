@@ -25,6 +25,7 @@ public class JuliusMainActivity extends SDLActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ScreenOrientationPolicy.apply(this);
         preventDisplayCutoutOverlap();
         if (mLayout != null && mSurface != null) {
             mLayout.setBackgroundColor(Color.BLACK);
@@ -34,6 +35,11 @@ public class JuliusMainActivity extends SDLActivity {
             });
             ViewCompat.requestApplyInsets(mLayout);
         }
+    }
+
+    @Override
+    public void setOrientationBis(int width, int height, boolean resizable, String hint) {
+        ScreenOrientationPolicy.apply(this);
     }
 
     @Override
